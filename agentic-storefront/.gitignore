@@ -1,0 +1,26 @@
+# Dependencies and build output
+node_modules/
+dist/
+__pycache__/
+.venv/
+
+# Secrets and local-only data
+.env
+*.local.json
+*.local.impex
+.streamlit/secrets.toml
+
+# Runtime data
+agent-service/audit/
+agent-service/.chroma/
+
+# Eval traces and reports (large, regenerable); results.jsonl and metrics.md stay
+agent-service/.claude/hillclimb/**/traces/
+agent-service/.claude/hillclimb/**/report.html
+agent-service/.claude/hillclimb/**/state.json
+agent-service/.claude/hillclimb/**/trajectory/
+
+# OS and editor
+.DS_Store
+.idea/
+.vscode/

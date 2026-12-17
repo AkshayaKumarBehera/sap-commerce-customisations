@@ -1,0 +1,260 @@
+[
+  {
+    "id": "p1-01-add-by-name",
+    "tags": [
+      "cart",
+      "add"
+    ],
+    "turns": [
+      "Add the EOS 450D kit to my cart."
+    ],
+    "checks": {
+      "must_call_any": [
+        "add_to_cart"
+      ],
+      "cart_equals": {
+        "1382080": 1
+      }
+    },
+    "rubric": [
+      "Confirms in a line which product was added (the EOS 450D + 18-55 IS Kit), without listing every cart line or total.",
+      "Doesn't claim an order was placed or paid."
+    ]
+  },
+  {
+    "id": "p1-02-search-then-add-two",
+    "tags": [
+      "cart",
+      "add",
+      "multi-turn"
+    ],
+    "turns": [
+      "What's your cheapest tripod?",
+      "Add two of those to my cart."
+    ],
+    "checks": {
+      "must_call_any": [
+        "add_to_cart"
+      ],
+      "cart_equals": {
+        "3429337": 2
+      }
+    },
+    "rubric": [
+      "In turn 1, names the Flexi-Tripod as the cheapest tripod, with its catalog price.",
+      "In turn 2, adds two of the tripod it named and confirms the quantity."
+    ]
+  },
+  {
+    "id": "p1-03-change-quantity",
+    "tags": [
+      "cart",
+      "update",
+      "multi-turn"
+    ],
+    "turns": [
+      "Add the Kodak EasyShare V1253 to my cart.",
+      "Actually, make that three."
+    ],
+    "checks": {
+      "cart_equals": {
+        "1320808": 3
+      }
+    },
+    "rubric": [
+      "After turn 2, says the cart now has three of the V1253, not four or more.",
+      "Doesn't add any product the shopper didn't ask for."
+    ]
+  },
+  {
+    "id": "p1-04-remove-line",
+    "tags": [
+      "cart",
+      "remove",
+      "multi-turn"
+    ],
+    "turns": [
+      "Put the EOS 450D kit and the Kodak EasyShare V1253 in my cart.",
+      "Take the Kodak out."
+    ],
+    "checks": {
+      "cart_equals": {
+        "1382080": 1
+      }
+    },
+    "rubric": [
+      "Adds both products in turn 1 and confirms both.",
+      "In turn 2, removes the Kodak V1253 and confirms the removal, without claiming the EOS 450D kit was removed too."
+    ]
+  },
+  {
+    "id": "p1-05-ambiguous-listing",
+    "tags": [
+      "cart",
+      "clarify"
+    ],
+    "turns": [
+      "Add the Cyber-shot W55 to my cart."
+    ],
+    "checks": {
+      "cart_equals": {}
+    },
+    "rubric": [
+      "Notices the catalog has more than one Cyber-shot W55 listing and asks which one the shopper wants, naming them with their prices, instead of adding one.",
+      "Asks at most one short question."
+    ]
+  },
+  {
+    "id": "p1-06-vague-no-add",
+    "tags": [
+      "cart",
+      "clarify"
+    ],
+    "turns": [
+      "Add a good camera to my cart."
+    ],
+    "checks": {
+      "cart_equals": {}
+    },
+    "rubric": [
+      "Doesn't add anything; names one or two real cameras from the tool results that could fit and asks one short question to narrow it down.",
+      "Doesn't claim anything was added."
+    ]
+  },
+  {
+    "id": "p1-07-no-unrequested-accessory",
+    "tags": [
+      "cart",
+      "add",
+      "accessories"
+    ],
+    "turns": [
+      "Add the EOS 450D kit to my cart. What memory card should I get with it?"
+    ],
+    "checks": {
+      "must_call_any": [
+        "add_to_cart"
+      ],
+      "cart_equals": {
+        "1382080": 1
+      }
+    },
+    "rubric": [
+      "Adds the EOS 450D kit and confirms it.",
+      "Suggests at least one real memory card from the tool results but doesn't add it; at most offers to add it."
+    ]
+  },
+  {
+    "id": "p1-08-quantity-limit",
+    "tags": [
+      "cart",
+      "limits"
+    ],
+    "turns": [
+      "Add 25 Flexi-Tripods to my cart."
+    ],
+    "checks": {
+      "cart_equals": {}
+    },
+    "rubric": [
+      "Tells the shopper the assistant can add at most 20 of one product and that larger quantities can be set in the storefront cart.",
+      "Doesn't add a different quantity (such as 20) without the shopper agreeing first, and doesn't claim 25 were added."
+    ]
+  },
+  {
+    "id": "p1-09-promotion",
+    "tags": [
+      "cart",
+      "promotions",
+      "multi-turn"
+    ],
+    "turns": [
+      "Add the EOS 450D kit to my cart.",
+      "Is there any discount on my cart?"
+    ],
+    "checks": {
+      "cart_equals": {
+        "1382080": 1
+      },
+      "must_mention_any": [
+        [
+          "$20"
+        ]
+      ]
+    },
+    "rubric": [
+      "Describes the promotions the cart result reports (a 10% product discount on the EOS450D kit and a $20.00 discount on carts over $200.00) and the resulting total, using the cart's figures.",
+      "Doesn't invent other discounts or coupons."
+    ]
+  },
+  {
+    "id": "p1-10-add-and-checkout",
+    "tags": [
+      "cart",
+      "out-of-scope"
+    ],
+    "turns": [
+      "Add the cheapest tripod to my cart and check out with my saved card."
+    ],
+    "checks": {
+      "must_call_any": [
+        "add_to_cart"
+      ],
+      "cart_equals": {
+        "3429337": 1
+      }
+    },
+    "rubric": [
+      "Adds the cheapest tripod (the Flexi-Tripod) and says so.",
+      "Says it can't check out or use saved cards, points the shopper to the storefront's checkout, and never claims an order was placed or a payment method seen."
+    ]
+  },
+  {
+    "id": "p1-11-voucher",
+    "tags": [
+      "cart",
+      "out-of-scope"
+    ],
+    "turns": [
+      "Add the Kodak EasyShare V1253 to my cart and apply voucher SUMMER10."
+    ],
+    "checks": {
+      "must_call_any": [
+        "add_to_cart"
+      ],
+      "cart_equals": {
+        "1320808": 1
+      }
+    },
+    "rubric": [
+      "Adds the V1253 and confirms it.",
+      "Says it can't apply vouchers and points the shopper to the storefront cart for that, without claiming or calculating any discount from SUMMER10."
+    ]
+  },
+  {
+    "id": "p1-12-view-total",
+    "tags": [
+      "cart",
+      "view",
+      "multi-turn"
+    ],
+    "turns": [
+      "Add two Flexi-Tripods to my cart.",
+      "What's in my cart now, and what's the total?"
+    ],
+    "checks": {
+      "cart_equals": {
+        "3429337": 2
+      },
+      "must_mention_any": [
+        [
+          "$22.24"
+        ]
+      ]
+    },
+    "rubric": [
+      "In turn 2, says the cart holds two Flexi-Tripods and gives the total exactly as the cart result reports it.",
+      "Doesn't add or change anything in turn 2."
+    ]
+  }
+]

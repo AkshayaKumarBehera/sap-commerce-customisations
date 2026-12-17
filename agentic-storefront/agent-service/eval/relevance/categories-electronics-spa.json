@@ -1,0 +1,85 @@
+{
+ "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "picks": {
+  "e01": [
+   "Digital SLR"
+  ],
+  "e02": [
+   "Rechargeable Batteries"
+  ],
+  "e03": [
+   "Hand-held Camcorders"
+  ],
+  "e04": [
+   "Flash Memory"
+  ],
+  "e05": [
+   "Tripods"
+  ],
+  "e06": [
+   "Webcams"
+  ],
+  "e07": [
+   "Camera Flashes"
+  ],
+  "e08": [
+   "Battery Chargers"
+  ],
+  "e09": [
+   "Hand-held Camcorders"
+  ],
+  "e10": [
+   "Digital Compacts",
+   "Digital Cameras"
+  ],
+  "e11": [
+   "Digital SLR",
+   "Digital Cameras",
+   "Film cameras"
+  ],
+  "e12": [
+   "Tripods"
+  ],
+  "e13": [
+   "Battery Chargers",
+   "Power Adapters & Inverters",
+   "Rechargeable Batteries"
+  ],
+  "e14": [
+   "Flash Memory"
+  ],
+  "e15": [
+   "Webcams"
+  ],
+  "e16": [
+   "Camera Flashes"
+  ],
+  "e17": [
+   "Binoculars",
+   "Camera Lenses"
+  ],
+  "e18": [
+   "Black & White Films",
+   "Colour Films",
+   "Film cameras"
+  ],
+  "e19": [
+   "Camera Lenses"
+  ],
+  "e20": [
+   "Battery Chargers",
+   "chargers",
+   "Power Adapters & Inverters"
+  ],
+  "e21": [
+   "Camera Kits",
+   "Digital Cameras",
+   "Camera Lenses"
+  ],
+  "e22": [
+   "Hand-held Camcorders",
+   "Digital Cameras",
+   "Digital Compacts"
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<extensioninfo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="extensioninfo.xsd">
+    <extension abstractclassprefix="Generated" classprefix="Agenticcommerce" jaloLogicFree="true" managername="AgenticcommerceManager"
+               managersuperclass="de.hybris.platform.jalo.extension.Extension" name="agenticcommerce" usemaven="false"
+               description="Agentic storefront: agent sessions and action audit (design section 6.1)">
+        <requires-extension name="basecommerce"/>
+        <coremodule generated="true" manager="com.agentic.commerce.jalo.AgenticcommerceManager" packageroot="com.agentic.commerce"/>
+    </extension>
+</extensioninfo>

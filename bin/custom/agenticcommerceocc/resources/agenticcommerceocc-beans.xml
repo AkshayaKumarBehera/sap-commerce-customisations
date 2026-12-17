@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- DTOs for the agent endpoints (DESIGN.md section 6.2): capabilities, audit and budgets. -->
+<beans xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="beans.xsd">
+
+
+
+
+
+    <bean class="com.agentic.commerce.occ.dto.AgentCapabilitiesWsDTO">
+        <property name="site" type="String"/>
+        <property name="currency" type="String"/>
+        <property name="signedIn" type="Boolean"/>
+        <property name="tools" type="java.util.List&lt;String>"/>
+        <property name="maxQtyPerLine" type="Integer"/>
+        <property name="maxCartValue" type="Double"/>
+    </bean>
+
+    <bean class="com.agentic.commerce.occ.dto.AgentAuditWsDTO">
+        <property name="sessionId" type="String"/>
+        <property name="customerUid" type="String"/>
+        <property name="channel" type="String"/>
+        <property name="clientId" type="String"/>
+        <property name="tool" type="String"/>
+        <property name="tier" type="String"/>
+        <property name="idempotencyKey" type="String"/>
+        <property name="confirmedByUser" type="Boolean"/>
+        <property name="targetCode" type="String"/>
+        <property name="outcome" type="String"/>
+        <property name="input" type="String"/>
+        <property name="detail" type="String"/>
+    </bean>
+
+    <bean class="com.agentic.commerce.occ.dto.AgentAuditResultWsDTO">
+        <property name="id" type="String"/>
+        <property name="duplicate" type="Boolean"/>
+    </bean>
+    <bean class="com.agentic.commerce.occ.dto.AgentBudgetWsDTO">
+        <property name="code" type="String"/>
+        <property name="name" type="String"/>
+        <property name="amount" type="Double"/>
+        <property name="startDate" type="String"/>
+        <property name="endDate" type="String"/>
+    </bean>
+    <bean class="com.agentic.commerce.occ.dto.AgentCostCenterBudgetWsDTO">
+        <property name="code" type="String"/>
+        <property name="name" type="String"/>
+        <property name="currency" type="String"/>
+        <property name="budget" type="Double"/>
+        <property name="spent" type="Double"/>
+        <property name="remaining" type="Double"/>
+        <property name="periodStart" type="String"/>
+        <property name="periodEnd" type="String"/>
+        <property name="budgets" type="java.util.List&lt;com.agentic.commerce.occ.dto.AgentBudgetWsDTO>"/>
+    </bean>
+    <bean class="com.agentic.commerce.occ.dto.AgentBudgetsWsDTO">
+        <property name="costCenters" type="java.util.List&lt;com.agentic.commerce.occ.dto.AgentCostCenterBudgetWsDTO>"/>
+    </bean>
+</beans>

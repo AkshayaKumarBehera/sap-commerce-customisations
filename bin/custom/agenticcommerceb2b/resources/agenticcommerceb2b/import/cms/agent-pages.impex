@@ -1,0 +1,48 @@
+# -----------------------------------------------------------------------
+# CMS pages for the agent's storefront pages (powertools-spaContentCatalog).
+#   /my-account/connected-assistants  My Account > Connected Assistants (Phase 4c)
+#   /agent/confirm/:id                confirm an action an outside assistant prepared (Phase 4b)
+# The storefront (akkicsb2b) routes both through CmsPageGuard with these page labels and maps the
+# flex types to its components, so the header, breadcrumb and page title come from these pages
+# (as plain Angular routes they kept the previous page's breadcrumb and title).
+# Account page template, like the other My Account pages. Staged and Online, so it shows without a
+# sync. Safe to run again. Import in HAC > Console > ImpEx Import, or with Hybris stopped:
+# ant importImpex -Dresource=<this file>.
+# -----------------------------------------------------------------------
+$contentCatalog=powertools-spaContentCatalog
+
+$contentCV=catalogVersion(CatalogVersion.catalog(Catalog.id[default=$contentCatalog]),CatalogVersion.version[default=Staged])[default=$contentCatalog:Staged]
+
+INSERT_UPDATE CMSFlexComponent;$contentCV[unique=true];uid[unique=true];name;flexType
+;;ConnectedAssistantsComponent;Connected Assistants Component;ConnectedAssistantsComponent
+;;AgentConfirmComponent;Agent Confirm Component;AgentConfirmComponent
+
+INSERT_UPDATE ContentPage;$contentCV[unique=true];uid[unique=true];name;masterTemplate(uid,$contentCV);label;title[lang=en];defaultPage[default='true'];approvalStatus(code)[default='approved'];homepage[default='false']
+;;connected-assistants;Connected Assistants Page;AccountPageTemplate;/my-account/connected-assistants;Connected Assistants
+;;agent-confirm;Agent Confirm Page;AccountPageTemplate;/agent/confirm;Confirm with your assistant
+
+INSERT_UPDATE ContentSlot;$contentCV[unique=true];uid[unique=true];name;active;cmsComponents(uid,$contentCV)
+;;BodyContentSlot-connected-assistants;Body Content Slot for Connected Assistants;true;ConnectedAssistantsComponent
+;;BodyContentSlot-agent-confirm;Body Content Slot for Agent Confirm;true;AgentConfirmComponent
+
+INSERT_UPDATE ContentSlotForPage;$contentCV[unique=true];uid[unique=true];position[unique=true];page(uid,$contentCV)[unique=true];contentSlot(uid,$contentCV)[unique=true]
+;;BodyContent-connected-assistants;BodyContent;connected-assistants;BodyContentSlot-connected-assistants
+;;BodyContent-agent-confirm;BodyContent;agent-confirm;BodyContentSlot-agent-confirm
+
+$contentCV=catalogVersion(CatalogVersion.catalog(Catalog.id[default=$contentCatalog]),CatalogVersion.version[default=Online])[default=$contentCatalog:Online]
+
+INSERT_UPDATE CMSFlexComponent;$contentCV[unique=true];uid[unique=true];name;flexType
+;;ConnectedAssistantsComponent;Connected Assistants Component;ConnectedAssistantsComponent
+;;AgentConfirmComponent;Agent Confirm Component;AgentConfirmComponent
+
+INSERT_UPDATE ContentPage;$contentCV[unique=true];uid[unique=true];name;masterTemplate(uid,$contentCV);label;title[lang=en];defaultPage[default='true'];approvalStatus(code)[default='approved'];homepage[default='false']
+;;connected-assistants;Connected Assistants Page;AccountPageTemplate;/my-account/connected-assistants;Connected Assistants
+;;agent-confirm;Agent Confirm Page;AccountPageTemplate;/agent/confirm;Confirm with your assistant
+
+INSERT_UPDATE ContentSlot;$contentCV[unique=true];uid[unique=true];name;active;cmsComponents(uid,$contentCV)
+;;BodyContentSlot-connected-assistants;Body Content Slot for Connected Assistants;true;ConnectedAssistantsComponent
+;;BodyContentSlot-agent-confirm;Body Content Slot for Agent Confirm;true;AgentConfirmComponent
+
+INSERT_UPDATE ContentSlotForPage;$contentCV[unique=true];uid[unique=true];position[unique=true];page(uid,$contentCV)[unique=true];contentSlot(uid,$contentCV)[unique=true]
+;;BodyContent-connected-assistants;BodyContent;connected-assistants;BodyContentSlot-connected-assistants
+;;BodyContent-agent-confirm;BodyContent;agent-confirm;BodyContentSlot-agent-confirm

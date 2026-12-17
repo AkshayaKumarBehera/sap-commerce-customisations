@@ -1,0 +1,34 @@
+{
+  "name": "agentic-storefront-agent-service",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Phase 0 agent service: read-only shopping assistant over SAP Commerce OCC v2",
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch --import tsx src/server.ts",
+    "start": "node --env-file-if-exists=.env --import tsx src/server.ts",
+    "dev:mock": "tsx test/dev-mock.ts",
+    "eval": "node --env-file-if-exists=.env --import tsx eval/run-eval.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "AGENT_APPROVAL_CHECK_MS=10 node --import tsx --test test/*.test.ts",
+    "index": "node --env-file-if-exists=.env --import tsx src/search/build-index.ts",
+    "chroma": "chroma run --path ./.chroma --port 8000"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.3.0",
+    "@chroma-core/default-embed": "^0.1.9",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "chromadb": "^3.5.0",
+    "openai": "^7.47.0",
+    "undici": "^8.12.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

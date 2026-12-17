@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<beans xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="beans.xsd">
+    <!-- Budget status for the agent (B2B buyers: how much of a cost centre's budget is left). -->
+    <bean class="com.agentic.commerce.budget.data.AgentBudgetData">
+        <property name="code" type="String"/>
+        <property name="name" type="String"/>
+        <property name="amount" type="java.math.BigDecimal"/>
+        <property name="startDate" type="java.util.Date"/>
+        <property name="endDate" type="java.util.Date"/>
+    </bean>
+    <bean class="com.agentic.commerce.budget.data.AgentCostCenterBudgetData">
+        <property name="code" type="String"/>
+        <property name="name" type="String"/>
+        <property name="currency" type="String"/>
+        <property name="budget" type="java.math.BigDecimal"/>
+        <property name="spent" type="java.math.BigDecimal"/>
+        <property name="remaining" type="java.math.BigDecimal"/>
+        <property name="periodStart" type="java.util.Date"/>
+        <property name="periodEnd" type="java.util.Date"/>
+        <property name="budgets" type="java.util.List&lt;com.agentic.commerce.budget.data.AgentBudgetData>"/>
+    </bean>
+</beans>

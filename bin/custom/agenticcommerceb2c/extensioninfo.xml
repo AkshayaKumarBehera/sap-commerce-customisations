@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<extensioninfo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="extensioninfo.xsd">
+    <extension abstractclassprefix="Generated" classprefix="Agenticcommerceb2c" jaloLogicFree="true" managername="Agenticcommerceb2cManager"
+               managersuperclass="de.hybris.platform.jalo.extension.Extension" name="agenticcommerceb2c" usemaven="false"
+               description="Agentic storefront B2C: storefront content and data for the B2C sites (electronics-spa)">
+        <requires-extension name="agenticcommerce"/>
+        <coremodule generated="true" manager="com.agentic.commerce.b2c.jalo.Agenticcommerceb2cManager" packageroot="com.agentic.commerce.b2c"/>
+    </extension>
+</extensioninfo>

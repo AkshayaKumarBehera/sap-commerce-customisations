@@ -1,0 +1,85 @@
+# Commerce events for the agentic storefront's proactive assistant (Phase 5b, DESIGN.md section 6.4).
+# webhookservices POSTs the item (as these integration objects) whenever it's saved:
+#   Order      -> /api/events/order  (status changes: waiting for approval, approved, rejected, cancelled, completed)
+#   StockLevel -> /api/events/stock  (a watched product back in stock)
+#   Cart       -> /api/events/cart   (idle-cart reminders for signed-in users)
+# to both agent services: B2C on 8787 and B2B on 8788 (each ignores other sites' orders and carts).
+# The agent service checks the Basic credential (AGENT_WEBHOOK_USER / AGENT_WEBHOOK_PASSWORD in its .env).
+# Not imported automatically: set agenticcommerce.agentwebhook.password in config/local.properties
+# (same value as AGENT_WEBHOOK_PASSWORD), then import in HAC or, with Hybris stopped,
+# ant importImpex -Dresource=<this file>. Safe to run again.
+$password=$config-agenticcommerce.agentwebhook.password
+
+INSERT_UPDATE IntegrationObject; code[unique = true]
+                               ; AgentOrderEvents
+                               ; AgentStockEvents
+                               ; AgentCartEvents
+
+INSERT_UPDATE IntegrationObjectItem; integrationObject(code)[unique = true]; code[unique = true]; type(code)    ; root[default = false]
+                                   ; AgentOrderEvents                      ; Order              ; Order         ; true
+                                   ; AgentOrderEvents                      ; OrderStatus        ; OrderStatus   ;
+                                   ; AgentOrderEvents                      ; User               ; User          ;
+                                   ; AgentOrderEvents                      ; BaseSite           ; BaseSite      ;
+                                   ; AgentStockEvents                      ; StockLevel         ; StockLevel    ; true
+                                   ; AgentStockEvents                      ; Warehouse          ; Warehouse     ;
+                                   ; AgentStockEvents                      ; InStockStatus      ; InStockStatus ;
+                                   ; AgentCartEvents                       ; Cart               ; Cart          ; true
+                                   ; AgentCartEvents                       ; User               ; User          ;
+                                   ; AgentCartEvents                       ; BaseSite           ; BaseSite      ;
+
+INSERT_UPDATE IntegrationObjectItemAttribute; integrationObjectItem(integrationObject(code), code)[unique = true]; attributeName[unique = true]; attributeDescriptor(enclosingType(code), qualifier); returnIntegrationObjectItem(integrationObject(code), code); unique[default = false]
+                                            ; AgentOrderEvents:Order        ; code          ; Order:code                ;                                ; true
+                                            ; AgentOrderEvents:Order        ; status        ; Order:status              ; AgentOrderEvents:OrderStatus   ;
+                                            ; AgentOrderEvents:Order        ; user          ; Order:user                ; AgentOrderEvents:User          ;
+                                            ; AgentOrderEvents:Order        ; site          ; Order:site                ; AgentOrderEvents:BaseSite      ;
+                                            ; AgentOrderEvents:Order        ; totalPrice    ; Order:totalPrice          ;                                ;
+                                            ; AgentOrderEvents:OrderStatus  ; code          ; OrderStatus:code          ;                                ; true
+                                            ; AgentOrderEvents:User         ; uid           ; User:uid                  ;                                ; true
+                                            ; AgentOrderEvents:BaseSite     ; uid           ; BaseSite:uid              ;                                ; true
+                                            ; AgentStockEvents:StockLevel   ; productCode   ; StockLevel:productCode    ;                                ; true
+                                            ; AgentStockEvents:StockLevel   ; warehouse     ; StockLevel:warehouse      ; AgentStockEvents:Warehouse     ; true
+                                            ; AgentStockEvents:StockLevel   ; available     ; StockLevel:available      ;                                ;
+                                            ; AgentStockEvents:StockLevel   ; inStockStatus ; StockLevel:inStockStatus  ; AgentStockEvents:InStockStatus ;
+                                            ; AgentStockEvents:Warehouse    ; code          ; Warehouse:code            ;                                ; true
+                                            ; AgentStockEvents:InStockStatus ; code         ; InStockStatus:code        ;                                ; true
+                                            ; AgentCartEvents:Cart          ; code          ; Cart:code                 ;                                ; true
+                                            ; AgentCartEvents:Cart          ; user          ; Cart:user                 ; AgentCartEvents:User           ;
+                                            ; AgentCartEvents:Cart          ; site          ; Cart:site                 ; AgentCartEvents:BaseSite       ;
+                                            ; AgentCartEvents:Cart          ; totalPrice    ; Cart:totalPrice           ;                                ;
+                                            ; AgentCartEvents:Cart          ; saveTime      ; Cart:saveTime             ;                                ;
+                                            ; AgentCartEvents:Cart          ; modifiedtime  ; Cart:modifiedtime         ;                                ;
+                                            ; AgentCartEvents:User          ; uid           ; User:uid                  ;                                ; true
+                                            ; AgentCartEvents:BaseSite      ; uid           ; BaseSite:uid              ;                                ; true
+
+INSERT_UPDATE BasicCredential; id[unique = true]      ; username ; password
+                             ; agentWebhookCredential ; commerce ; $password
+
+INSERT_UPDATE Endpoint; id[unique = true]; version[unique = true]; name                             ; specUrl
+                      ; agent-service    ; v1                    ; Agentic storefront agent service ; http://localhost:8787/healthz
+
+# Webhook destinations belong to webhookservices' destination target, which needs the ItemSaved event
+# configuration. Normally webhookservices' essential data creates both; repeated here (same values) for
+# systems where that essential data wasn't loaded. Idempotent.
+INSERT_UPDATE DestinationTarget; id[unique = true]; destinationChannel(code); registrationStatus(code)
+                               ; webhookServices  ; WEBHOOKSERVICES         ; REGISTERED
+
+INSERT_UPDATE EventConfiguration; eventClass[unique = true]                               ; exportName                     ; exportFlag; extensionName   ; destinationTarget(id)[unique = true]; version[unique = true]; priority(code)
+                                ; de.hybris.platform.webhookservices.event.ItemSavedEvent ; webhookservices.ItemSavedEvent ; true      ; webhookservices ; webhookServices                     ; 1                     ; CRITICAL
+
+INSERT_UPDATE ConsumedDestination; id[unique = true]      ; url                                    ; endpoint(id, version); credential(id)         ; destinationTarget(id)[unique = true]
+                                 ; agent-events-order-b2c ; http://localhost:8787/api/events/order ; agent-service:v1     ; agentWebhookCredential ; webhookServices    
+                                 ; agent-events-stock-b2c ; http://localhost:8787/api/events/stock ; agent-service:v1     ; agentWebhookCredential ; webhookServices    
+                                 ; agent-events-cart-b2c  ; http://localhost:8787/api/events/cart  ; agent-service:v1     ; agentWebhookCredential ; webhookServices    
+                                 ; agent-events-order-b2b ; http://localhost:8788/api/events/order ; agent-service:v1     ; agentWebhookCredential ; webhookServices    
+                                 ; agent-events-stock-b2b ; http://localhost:8788/api/events/stock ; agent-service:v1     ; agentWebhookCredential ; webhookServices    
+                                 ; agent-events-cart-b2b  ; http://localhost:8788/api/events/cart  ; agent-service:v1     ; agentWebhookCredential ; webhookServices    
+
+# Default event type: item saved (created or updated).
+# Destinations are unique by id + destination target, so reference both.
+INSERT_UPDATE WebhookConfiguration; integrationObject(code)[unique = true]; destination(id, destinationTarget(id))[unique = true]
+                                  ; AgentOrderEvents                      ; agent-events-order-b2c:webhookServices
+                                  ; AgentStockEvents                      ; agent-events-stock-b2c:webhookServices
+                                  ; AgentCartEvents                       ; agent-events-cart-b2c:webhookServices
+                                  ; AgentOrderEvents                      ; agent-events-order-b2b:webhookServices
+                                  ; AgentStockEvents                      ; agent-events-stock-b2b:webhookServices
+                                  ; AgentCartEvents                       ; agent-events-cart-b2b:webhookServices

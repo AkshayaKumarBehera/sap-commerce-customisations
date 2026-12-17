@@ -1,0 +1,12 @@
+# OAuth client for external assistants over MCP (DESIGN.md section 5, Phase 4): the agent service's
+# OAuth front sends the user to the Commerce login with this client (authorization code), so the
+# assistant acts as that user with OCC's normal authorisation. Confidential client: the secret stays
+# in the agent service (AGENT_MCP_CLIENT_SECRET); MCP clients never see it or the Commerce tokens.
+# Short-lived tokens; refresh tokens are revocable (Phase 4c consent page).
+# Not imported automatically: import it from HAC (Console > ImpEx Import) once
+# agenticcommerce.agentmcp.secret is set in config/local.properties (same value as AGENT_MCP_CLIENT_SECRET).
+# Redirect URIs: the B2C (8787) and B2B (8788) agent services' OAuth callbacks.
+$secret=$config-agenticcommerce.agentmcp.secret
+
+INSERT_UPDATE OAuthClientDetails; clientId[unique = true]; resourceIds; scope; authorizedGrantTypes       ; authorities; clientSecret; registeredRedirectUri                                                                ; accessTokenValiditySeconds; refreshTokenValiditySeconds
+                                ; agent_mcp              ; hybris     ; basic ; authorization_code,refresh_token ; ROLE_CLIENT ; $secret     ; http://localhost:8787/mcp/oauth/callback,http://localhost:8788/mcp/oauth/callback ; 3600                      ; 86400

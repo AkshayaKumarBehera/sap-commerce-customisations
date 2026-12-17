@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "omniroute": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/Users/akshayabehera/Documents/My-Claude-workspace/MyFirstMCPServer/dist/mcp-server.js"]
+    }
+  }
+}

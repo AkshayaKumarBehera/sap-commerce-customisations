@@ -1,0 +1,24 @@
+# -----------------------------------------------------------------------
+# Phase 3 test users for the agentic storefront on powertools-spa (Rustic Hardware sample org).
+#
+# - agent-buyer-3a@example.com: buyer in "Rustic Retail" (cost centre Rustic_Retail, budget
+#   Monthly_2_5K_USD), standard permissions (orders up to $5,000 without approval), approved by
+#   agent-approver-3a@example.com above that.
+# - agent-approver-3a@example.com: approver for the buyer (up to $20,000 per order).
+#
+# No passwords here, so no credentials are committed: after importing, set each user's password
+# in Backoffice (User > Customers > Password tab) and put the logins in the agent service's
+# git-ignored eval/b2b-users.local.json.
+# Import in HAC > Console > ImpEx Import (on this server HAC is at https://localhost:9002/).
+# Safe to run again. The sample users (william.hunter@rustic-hw.com etc.) are not changed.
+# -----------------------------------------------------------------------
+
+INSERT_UPDATE B2BCustomer;description;uid[unique=true];customerID;originalUid;email;name;groups(uid);permissionGroups(uid);sessionCurrency(isocode)[default='USD'];sessionLanguage(isocode)[default='en']
+;Agent test approver (Phase 3);agent-approver-3a@example.com;6f1a2c3e-3a01-4b7e-9c11-a9e3b0c4d101;agent-approver-3a@example.com;agent-approver-3a@example.com;Agent Approver;Rustic Retail,b2bapprovergroup,b2bcustomergroup;;;
+;Agent test buyer (Phase 3);agent-buyer-3a@example.com;6f1a2c3e-3a01-4b7e-9c11-a9e3b0c4d102;agent-buyer-3a@example.com;agent-buyer-3a@example.com;Agent Buyer;Rustic Retail,b2bcustomergroup;standardPermissions;;
+
+UPDATE B2BCustomer;uid[unique=true];permissions(code,Unit(uid))
+;agent-approver-3a@example.com;Rustic_20K_USD_ORDER:Rustic,Rustic_Unlimited_Timespan:Rustic,Rustic_Budget_Exceeded:Rustic
+
+UPDATE B2BCustomer;uid[unique=true];approvers(uid)
+;agent-buyer-3a@example.com;agent-approver-3a@example.com

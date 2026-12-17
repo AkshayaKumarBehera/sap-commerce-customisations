@@ -1,0 +1,74 @@
+{
+ "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "picks": {
+  "p01": [
+   "Power Drills"
+  ],
+  "p02": [
+   "Angle Grinders"
+  ],
+  "p03": [
+   "Screwdrivers"
+  ],
+  "p04": [],
+  "p05": [
+   "Jigsaws"
+  ],
+  "p06": [
+   "Circular Saws"
+  ],
+  "p07": [
+   "Power Drills"
+  ],
+  "p08": [
+   "Measuring & Layout Tools"
+  ],
+  "p09": [
+   "Rotary Hammers"
+  ],
+  "p10": [
+   "Sanders"
+  ],
+  "p11": [
+   "Angle Grinders",
+   "Circular Saws",
+   "Jigsaws"
+  ],
+  "p12": [
+   "Power Drills",
+   "Screwdrivers"
+  ],
+  "p13": [],
+  "p14": [
+   "Measuring & Layout Tools"
+  ],
+  "p15": [
+   "Hand Saws",
+   "Jigsaws"
+  ],
+  "p16": [
+   "Stripping Tools"
+  ],
+  "p17": [],
+  "p18": [
+   "Rotary Hammers"
+  ],
+  "p19": [
+   "Circular Saws",
+   "Hand Saws"
+  ],
+  "p20": [
+   "Women's"
+  ],
+  "p21": [
+   "Power Drills",
+   "Hammers",
+   "Screwdrivers"
+  ],
+  "p22": [
+   "Circular Saws",
+   "Power Drills",
+   "Measuring & Layout Tools"
+  ]
+ }
+}

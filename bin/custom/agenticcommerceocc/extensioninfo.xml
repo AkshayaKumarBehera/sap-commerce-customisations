@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<extensioninfo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="extensioninfo.xsd">
+    <extension abstractclassprefix="Generated" classprefix="Agenticcommerceocc" description="Agentic storefront OCC endpoints under /{baseSiteId}/agent (DESIGN.md section 6.2)"
+               jaloLogicFree="true" managername="AgenticcommerceoccManager" managersuperclass="de.hybris.platform.jalo.extension.Extension" name="agenticcommerceocc">
+        <requires-extension name="commercewebservices"/>
+        <requires-extension name="agenticcommerce"/>
+        <coremodule generated="true" manager="com.agentic.commerce.occ.jalo.AgenticcommerceoccManager" packageroot="com.agentic.commerce.occ"/>
+    </extension>
+</extensioninfo>

@@ -1,0 +1,52 @@
+# -----------------------------------------------------------------------
+# My Account menu: "Connected Assistants" (B2C, electronics-spaContentCatalog), Phase 4c.
+# Links to the storefront page /my-account/connected-assistants (akkicsb2c), where signed-in
+# users see and revoke the outside assistants (MCP) they connected. Shown to signed-in users only
+# (loggedInUser), just before "Sign Out" in the header My Account menu (MyAccountNavNode).
+# Ordering without rewriting the menu: setting a node's parent adds it at the end of the parent's
+# children, so our node is added first and Sign Out is (re)created after it.
+# Staged and Online, so it shows without a sync. Items are referenced by uid per catalog version
+# (CMSNavigationEntry.item is a generic Item, so the link type is named in the reference). Safe to run again.
+# Import in HAC > Console > ImpEx Import, or with Hybris stopped: ant importImpex -Dresource=<this file>.
+# -----------------------------------------------------------------------
+$contentCatalog=electronics-spaContentCatalog
+
+$contentCV=catalogVersion(CatalogVersion.catalog(Catalog.id[default=$contentCatalog]),CatalogVersion.version[default=Staged])[default=$contentCatalog:Staged]
+
+INSERT_UPDATE CMSLinkComponent;$contentCV[unique=true];uid[unique=true];name;url;target(code)[default='sameWindow'];restrictions(uid,$contentCV);linkName[lang=en]
+;;ConnectedAssistantsLink;Connected Assistants Link;/my-account/connected-assistants;;loggedInUser;Connected Assistants
+
+INSERT_UPDATE CMSNavigationNode;uid[unique=true];$contentCV[unique=true];name;parent(uid,$contentCV);title[lang=en]
+;ConnectedAssistantsNavNode;;Connected Assistants;MyAccountNavNode;Connected Assistants
+
+INSERT_UPDATE CMSNavigationEntry;uid[unique=true];$contentCV[unique=true];name;navigationNode(uid,$contentCV);item(CMSLinkComponent.uid,CMSLinkComponent.catalogVersion(CatalogVersion.catalog(Catalog.id),CatalogVersion.version))
+;ConnectedAssistantsNavNodeEntry;;Connected Assistants Nav Node Entry;ConnectedAssistantsNavNode;ConnectedAssistantsLink:$contentCatalog:Staged
+
+# Sign Out after Connected Assistants: (re)create it as spartacussampledata defines it; on a store
+# where it exists this changes nothing. (Never use children(...)[mode=remove] on navigation nodes:
+# children are part of their parent, so removing one deletes the node.)
+INSERT_UPDATE CMSNavigationNode;uid[unique=true];$contentCV[unique=true];name;parent(uid,$contentCV)
+;SignOutNavNode;;Sign Out;MyAccountNavNode
+
+INSERT_UPDATE CMSNavigationEntry;uid[unique=true];$contentCV[unique=true];name;navigationNode(uid,$contentCV);item(CMSLinkComponent.uid,CMSLinkComponent.catalogVersion(CatalogVersion.catalog(Catalog.id),CatalogVersion.version))
+;SignOutNavNodeEntry;;SignOutNavNodeEntry;SignOutNavNode;SignOutLink:$contentCatalog:Staged
+
+$contentCV=catalogVersion(CatalogVersion.catalog(Catalog.id[default=$contentCatalog]),CatalogVersion.version[default=Online])[default=$contentCatalog:Online]
+
+INSERT_UPDATE CMSLinkComponent;$contentCV[unique=true];uid[unique=true];name;url;target(code)[default='sameWindow'];restrictions(uid,$contentCV);linkName[lang=en]
+;;ConnectedAssistantsLink;Connected Assistants Link;/my-account/connected-assistants;;loggedInUser;Connected Assistants
+
+INSERT_UPDATE CMSNavigationNode;uid[unique=true];$contentCV[unique=true];name;parent(uid,$contentCV);title[lang=en]
+;ConnectedAssistantsNavNode;;Connected Assistants;MyAccountNavNode;Connected Assistants
+
+INSERT_UPDATE CMSNavigationEntry;uid[unique=true];$contentCV[unique=true];name;navigationNode(uid,$contentCV);item(CMSLinkComponent.uid,CMSLinkComponent.catalogVersion(CatalogVersion.catalog(Catalog.id),CatalogVersion.version))
+;ConnectedAssistantsNavNodeEntry;;Connected Assistants Nav Node Entry;ConnectedAssistantsNavNode;ConnectedAssistantsLink:$contentCatalog:Online
+
+# Sign Out after Connected Assistants: (re)create it as spartacussampledata defines it; on a store
+# where it exists this changes nothing. (Never use children(...)[mode=remove] on navigation nodes:
+# children are part of their parent, so removing one deletes the node.)
+INSERT_UPDATE CMSNavigationNode;uid[unique=true];$contentCV[unique=true];name;parent(uid,$contentCV)
+;SignOutNavNode;;Sign Out;MyAccountNavNode
+
+INSERT_UPDATE CMSNavigationEntry;uid[unique=true];$contentCV[unique=true];name;navigationNode(uid,$contentCV);item(CMSLinkComponent.uid,CMSLinkComponent.catalogVersion(CatalogVersion.catalog(Catalog.id),CatalogVersion.version))
+;SignOutNavNodeEntry;;SignOutNavNodeEntry;SignOutNavNode;SignOutLink:$contentCatalog:Online

@@ -1,0 +1,112 @@
+[
+ {
+  "id": "p01",
+  "type": "keyword",
+  "q": "Bosch drill"
+ },
+ {
+  "id": "p02",
+  "type": "keyword",
+  "q": "angle grinder"
+ },
+ {
+  "id": "p03",
+  "type": "keyword",
+  "q": "cordless screwdriver"
+ },
+ {
+  "id": "p04",
+  "type": "keyword",
+  "q": "safety shoes"
+ },
+ {
+  "id": "p05",
+  "type": "keyword",
+  "q": "jigsaw"
+ },
+ {
+  "id": "p06",
+  "type": "keyword",
+  "q": "circular saw"
+ },
+ {
+  "id": "p07",
+  "type": "keyword",
+  "q": "hammer drill"
+ },
+ {
+  "id": "p08",
+  "type": "keyword",
+  "q": "measuring tape"
+ },
+ {
+  "id": "p09",
+  "type": "intent",
+  "q": "drill holes in concrete walls"
+ },
+ {
+  "id": "p10",
+  "type": "intent",
+  "q": "smooth wood before painting"
+ },
+ {
+  "id": "p11",
+  "type": "intent",
+  "q": "cut metal pipes and tiles"
+ },
+ {
+  "id": "p12",
+  "type": "intent",
+  "q": "assemble flat-pack furniture quickly"
+ },
+ {
+  "id": "p13",
+  "type": "intent",
+  "q": "protect my feet on a construction site"
+ },
+ {
+  "id": "p14",
+  "type": "intent",
+  "q": "check that a shelf is level"
+ },
+ {
+  "id": "p15",
+  "type": "intent",
+  "q": "cut curves in plywood"
+ },
+ {
+  "id": "p16",
+  "type": "intent",
+  "q": "remove insulation from electrical wires"
+ },
+ {
+  "id": "p17",
+  "type": "intent",
+  "q": "tool that works without a power cable"
+ },
+ {
+  "id": "p18",
+  "type": "intent",
+  "q": "heavy duty demolition of tiles"
+ },
+ {
+  "id": "p19",
+  "type": "intent",
+  "q": "cut straight planks for decking"
+ },
+ {
+  "id": "p20",
+  "type": "intent",
+  "q": "work boots for women"
+ },
+ {
+  "id": "p21",
+  "type": "intent",
+  "q": "gift for someone who likes DIY"
+ },
+ {
+  "id": "p22",
+  "type": "intent",
+  "q": "tools to build a garden shed"
+ }
+]

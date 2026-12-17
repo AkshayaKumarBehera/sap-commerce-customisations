@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<extensioninfo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="extensioninfo.xsd">
+    <extension abstractclassprefix="Generated" classprefix="Agenticcommerceb2b" jaloLogicFree="true" managername="Agenticcommerceb2bManager"
+               managersuperclass="de.hybris.platform.jalo.extension.Extension" name="agenticcommerceb2b" usemaven="false"
+               description="Agentic storefront B2B: B2B data and services for powertools-spa (Phase 3)">
+        <requires-extension name="agenticcommerce"/>
+        <requires-extension name="b2bcommerce"/>
+        <coremodule generated="true" manager="com.agentic.commerce.b2b.jalo.Agenticcommerceb2bManager" packageroot="com.agentic.commerce.b2b"/>
+    </extension>
+</extensioninfo>

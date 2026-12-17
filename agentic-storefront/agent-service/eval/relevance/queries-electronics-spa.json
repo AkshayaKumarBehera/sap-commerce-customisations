@@ -1,0 +1,112 @@
+[
+ {
+  "id": "e01",
+  "type": "keyword",
+  "q": "Canon EOS 450D"
+ },
+ {
+  "id": "e02",
+  "type": "keyword",
+  "q": "BP-511A battery"
+ },
+ {
+  "id": "e03",
+  "type": "keyword",
+  "q": "Sony camcorder"
+ },
+ {
+  "id": "e04",
+  "type": "keyword",
+  "q": "Kingston memory card"
+ },
+ {
+  "id": "e05",
+  "type": "keyword",
+  "q": "tripod"
+ },
+ {
+  "id": "e06",
+  "type": "keyword",
+  "q": "webcam"
+ },
+ {
+  "id": "e07",
+  "type": "keyword",
+  "q": "camera flash"
+ },
+ {
+  "id": "e08",
+  "type": "keyword",
+  "q": "battery charger"
+ },
+ {
+  "id": "e09",
+  "type": "intent",
+  "q": "something to film my kid's football games"
+ },
+ {
+  "id": "e10",
+  "type": "intent",
+  "q": "small camera that fits in a pocket for travel"
+ },
+ {
+  "id": "e11",
+  "type": "intent",
+  "q": "professional camera for a photography student"
+ },
+ {
+  "id": "e12",
+  "type": "intent",
+  "q": "keep my camera steady for night shots"
+ },
+ {
+  "id": "e13",
+  "type": "intent",
+  "q": "extra power so my camera lasts a whole day out"
+ },
+ {
+  "id": "e14",
+  "type": "intent",
+  "q": "storage for thousands of holiday photos"
+ },
+ {
+  "id": "e15",
+  "type": "intent",
+  "q": "video calls with family from my computer"
+ },
+ {
+  "id": "e16",
+  "type": "intent",
+  "q": "better light for indoor portraits"
+ },
+ {
+  "id": "e17",
+  "type": "intent",
+  "q": "zoom in on birds far away"
+ },
+ {
+  "id": "e18",
+  "type": "intent",
+  "q": "old school film photography"
+ },
+ {
+  "id": "e19",
+  "type": "intent",
+  "q": "wide angle lens for landscapes"
+ },
+ {
+  "id": "e20",
+  "type": "intent",
+  "q": "charge camera batteries from the car"
+ },
+ {
+  "id": "e21",
+  "type": "intent",
+  "q": "gift for someone who likes taking photos"
+ },
+ {
+  "id": "e22",
+  "type": "intent",
+  "q": "record my child's school play"
+ }
+]

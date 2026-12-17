@@ -1,0 +1,8 @@
+# Trusted OAuth client the agent service uses for POST /{baseSiteId}/agent/audit (DESIGN.md section 10).
+# Not imported automatically: import it from HAC (Console > ImpEx Import) once agenticcommerce.agentservice.secret
+# is set in config/local.properties. Use the same value as AGENT_OCC_CLIENT_SECRET in the agent service's .env.
+# Client credentials only, ROLE_TRUSTED_CLIENT, no user scopes.
+$secret=$config-agenticcommerce.agentservice.secret
+
+INSERT_UPDATE OAuthClientDetails; clientId[unique = true]; resourceIds; scope; authorizedGrantTypes; authorities; clientSecret; accessTokenValiditySeconds
+                                ; agent_service          ; hybris     ; basic ; client_credentials   ; ROLE_TRUSTED_CLIENT ; $secret ; 3600
